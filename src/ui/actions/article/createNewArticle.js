@@ -1,11 +1,11 @@
-import { CreateArticlePage } from '../../pages/article/CreateArticlePage';
-import { HomePage } from '../../pages/HomePage';
 import { test } from '@playwright/test';
 
-export async function createNewArticle(page, article) {
-  const createArticlePage = new CreateArticlePage(page);
-  const homePage = new HomePage(page);
-
+export async function createNewArticle(
+  homePage,
+  createArticlePage,
+  viewArticlePage,
+  article,
+) {
   await test.step(`Open the 'New Article' page`, async () => {
     await homePage.clickNewArticleLink();
   });
@@ -30,6 +30,9 @@ export async function createNewArticle(page, article) {
 
   await test.step(`Publish the article`, async () => {
     await createArticlePage.clickPublishArticleButton();
-    await page.waitForURL(/\/article\//);
+  });
+
+  await test.step(`Check the article page is opened`, async () => {
+    await viewArticlePage.assertArticlePageIsOpened();
   });
 }

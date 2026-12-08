@@ -10,6 +10,12 @@ export class ViewArticlePage {
       .first();
   }
 
+  async assertArticlePageIsOpened() {
+    await test.step(`Assert the article page is opened`, async () => {
+      await expect(this.page).toHaveURL(/\/article\//);
+    });
+  }
+
   async assertArticleTitleIsVisible(title) {
     await test.step(`Assert the article has correct title`, async () => {
       await expect(this.articleTitleHeader).toContainText(title);

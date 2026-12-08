@@ -1,11 +1,6 @@
 import { test } from '@playwright/test';
-import { EditArticlePage } from '../../pages/article/EditArticlePage';
-import { ViewArticlePage } from '../../pages/article/ViewArticlePage';
 
-export async function editArticle(page, article) {
-  const viewArticlePage = new ViewArticlePage(page);
-  const editArticlePage = new EditArticlePage(page);
-
+export async function editArticle(viewArticlePage, editArticlePage, article) {
   await test.step(`Open the article editor`, async () => {
     await viewArticlePage.clickEditArticleButton();
   });

@@ -1,17 +1,23 @@
-import { test as base } from '@playwright/test';
+import { test as base } from './fixturesGeneric';
 import { CreateArticlePage } from '../../src/ui/pages/article/CreateArticlePage';
 import { ViewArticlePage } from '../../src/ui/pages/article/ViewArticlePage';
 import { EditArticlePage } from '../../src/ui/pages/article/EditArticlePage';
 import { generateNewArticleData } from '../../src/common/testData/generateNewArticleData';
 
+type Article = {
+  title: string;
+  description: string;
+  text: string;
+  tags: string[];
+};
+
 export const test = base.extend<{
-  createArticlePage;
-  viewArticlePage;
-  editArticlePage;
-  articleWithoutTags;
-  articleWithOneTag;
-  articleWithTwoTags;
-  logger;
+  createArticlePage: CreateArticlePage;
+  viewArticlePage: ViewArticlePage;
+  editArticlePage: EditArticlePage;
+  articleWithoutTags: Article;
+  articleWithOneTag: Article;
+  articleWithTwoTags: Article;
 }>({
   createArticlePage: async ({ page }, use) => {
     const createArticlePage = new CreateArticlePage(page);

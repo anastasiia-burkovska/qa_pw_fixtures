@@ -16,17 +16,24 @@ test.beforeEach(async ({ page, user }) => {
 });
 
 test('Edit an article title', async ({
-  page,
+  homePage,
+  createArticlePage,
   viewArticlePage,
+  editArticlePage,
   articleWithoutTags,
 }) => {
   await test.step(`Create the article`, async () => {
-    await createNewArticle(page, articleWithoutTags);
+    await createNewArticle(
+      homePage,
+      createArticlePage,
+      viewArticlePage,
+      articleWithoutTags,
+    );
   });
 
   articleWithoutTags.title = 'New article title';
   await test.step(`Update the article`, async () => {
-    await editArticle(page, articleWithoutTags);
+    await editArticle(viewArticlePage, editArticlePage, articleWithoutTags);
   });
   await test.step(`Reload the page after update`, async () => {
     await viewArticlePage.reloadPageAfterUpdate();
@@ -38,18 +45,24 @@ test('Edit an article title', async ({
 });
 
 test('Edit an article description', async ({
-  page,
+  homePage,
+  createArticlePage,
   viewArticlePage,
   editArticlePage,
   articleWithoutTags,
 }) => {
   await test.step(`Create the article`, async () => {
-    await createNewArticle(page, articleWithoutTags);
+    await createNewArticle(
+      homePage,
+      createArticlePage,
+      viewArticlePage,
+      articleWithoutTags,
+    );
   });
 
   articleWithoutTags.description = 'New article description';
   await test.step(`Update the article`, async () => {
-    await editArticle(page, articleWithoutTags);
+    await editArticle(viewArticlePage, editArticlePage, articleWithoutTags);
   });
   await test.step(`Reload the page after update`, async () => {
     await viewArticlePage.reloadPageAfterUpdate();
@@ -66,17 +79,24 @@ test('Edit an article description', async ({
 });
 
 test('Edit an article text', async ({
-  page,
+  homePage,
+  createArticlePage,
   viewArticlePage,
+  editArticlePage,
   articleWithoutTags,
 }) => {
   await test.step(`Create the article`, async () => {
-    await createNewArticle(page, articleWithoutTags);
+    await createNewArticle(
+      homePage,
+      createArticlePage,
+      viewArticlePage,
+      articleWithoutTags,
+    );
   });
 
   articleWithoutTags.text = 'New article text';
   await test.step(`Update the article`, async () => {
-    await editArticle(page, articleWithoutTags);
+    await editArticle(viewArticlePage, editArticlePage, articleWithoutTags);
   });
   await test.step(`Reload the page after update`, async () => {
     await viewArticlePage.reloadPageAfterUpdate();
@@ -88,17 +108,24 @@ test('Edit an article text', async ({
 });
 
 test('Add a tag to an article without tags', async ({
-  page,
+  homePage,
+  createArticlePage,
   viewArticlePage,
+  editArticlePage,
   articleWithoutTags,
 }) => {
   await test.step(`Create the article`, async () => {
-    await createNewArticle(page, articleWithoutTags);
+    await createNewArticle(
+      homePage,
+      createArticlePage,
+      viewArticlePage,
+      articleWithoutTags,
+    );
   });
 
   articleWithoutTags.tags = ['newtag'];
   await test.step(`Update the article`, async () => {
-    await editArticle(page, articleWithoutTags);
+    await editArticle(viewArticlePage, editArticlePage, articleWithoutTags);
   });
   await test.step(`Reload the page after update`, async () => {
     await viewArticlePage.reloadPageAfterUpdate();
@@ -110,18 +137,25 @@ test('Add a tag to an article without tags', async ({
 });
 
 test('Add a tag to an article with tags', async ({
-  page,
+  homePage,
+  createArticlePage,
   viewArticlePage,
+  editArticlePage,
   articleWithOneTag,
 }) => {
   const oldTag = articleWithOneTag.tags[0];
   await test.step(`Create the article`, async () => {
-    await createNewArticle(page, articleWithOneTag);
+    await createNewArticle(
+      homePage,
+      createArticlePage,
+      viewArticlePage,
+      articleWithOneTag,
+    );
   });
 
   articleWithOneTag.tags = [oldTag, 'newtag'];
   await test.step(`Update the article`, async () => {
-    await editArticle(page, articleWithOneTag);
+    await editArticle(viewArticlePage, editArticlePage, articleWithOneTag);
   });
   await test.step(`Reload the page after update`, async () => {
     await viewArticlePage.reloadPageAfterUpdate();
@@ -136,19 +170,26 @@ test('Add a tag to an article with tags', async ({
 });
 
 test('Remove a tag from an article with tags', async ({
-  page,
+  homePage,
+  createArticlePage,
   viewArticlePage,
+  editArticlePage,
   articleWithTwoTags,
 }) => {
   const firstTag = articleWithTwoTags.tags[0];
   const secondTag = articleWithTwoTags.tags[1];
   await test.step(`Create the article`, async () => {
-    await createNewArticle(page, articleWithTwoTags);
+    await createNewArticle(
+      homePage,
+      createArticlePage,
+      viewArticlePage,
+      articleWithTwoTags,
+    );
   });
 
   articleWithTwoTags.tags = [firstTag];
   await test.step(`Update the article`, async () => {
-    await editArticle(page, articleWithTwoTags);
+    await editArticle(viewArticlePage, editArticlePage, articleWithTwoTags);
   });
   await test.step(`Reload the page after update`, async () => {
     await viewArticlePage.reloadPageAfterUpdate();
@@ -163,19 +204,26 @@ test('Remove a tag from an article with tags', async ({
 });
 
 test('Remove all tags from an article', async ({
-  page,
+  homePage,
+  createArticlePage,
   viewArticlePage,
+  editArticlePage,
   articleWithTwoTags,
 }) => {
   const firstTag = articleWithTwoTags.tags[0];
   const secondTag = articleWithTwoTags.tags[1];
   await test.step(`Create the article`, async () => {
-    await createNewArticle(page, articleWithTwoTags);
+    await createNewArticle(
+      homePage,
+      createArticlePage,
+      viewArticlePage,
+      articleWithTwoTags,
+    );
   });
 
   articleWithTwoTags.tags = [];
   await test.step(`Update the article`, async () => {
-    await editArticle(page, articleWithTwoTags);
+    await editArticle(viewArticlePage, editArticlePage, articleWithTwoTags);
   });
   await test.step(`Reload the page after update`, async () => {
     await viewArticlePage.reloadPageAfterUpdate();
@@ -193,18 +241,25 @@ test('Remove all tags from an article', async ({
 });
 
 test('Edit all article fields at once', async ({
-  page,
+  homePage,
+  createArticlePage,
   viewArticlePage,
+  editArticlePage,
   articleWithOneTag,
   logger,
 }) => {
   const newArticle = generateNewArticleData(logger, 1);
   await test.step(`Create the article`, async () => {
-    await createNewArticle(page, articleWithOneTag);
+    await createNewArticle(
+      homePage,
+      createArticlePage,
+      viewArticlePage,
+      articleWithOneTag,
+    );
   });
 
   await test.step(`Update the article`, async () => {
-    await editArticle(page, newArticle);
+    await editArticle(viewArticlePage, editArticlePage, newArticle);
   });
   await test.step(`Reload the page after update`, async () => {
     await viewArticlePage.reloadPageAfterUpdate();
@@ -227,17 +282,24 @@ test('Edit all article fields at once', async ({
 });
 
 test('Remove the title from an article', async ({
-  page,
+  homePage,
+  createArticlePage,
+  viewArticlePage,
   editArticlePage,
   articleWithoutTags,
 }) => {
   await test.step(`Create the article`, async () => {
-    await createNewArticle(page, articleWithoutTags);
+    await createNewArticle(
+      homePage,
+      createArticlePage,
+      viewArticlePage,
+      articleWithoutTags,
+    );
   });
 
   articleWithoutTags.title = '';
   await test.step(`Update the article`, async () => {
-    await editArticle(page, articleWithoutTags);
+    await editArticle(viewArticlePage, editArticlePage, articleWithoutTags);
   });
 
   await test.step(`Check the error message`, async () => {
@@ -246,17 +308,24 @@ test('Remove the title from an article', async ({
 });
 
 test('Remove the description from an article', async ({
-  page,
+  homePage,
+  createArticlePage,
+  viewArticlePage,
   editArticlePage,
   articleWithoutTags,
 }) => {
   await test.step(`Create the article`, async () => {
-    await createNewArticle(page, articleWithoutTags);
+    await createNewArticle(
+      homePage,
+      createArticlePage,
+      viewArticlePage,
+      articleWithoutTags,
+    );
   });
 
   articleWithoutTags.description = '';
   await test.step(`Update the article`, async () => {
-    await editArticle(page, articleWithoutTags);
+    await editArticle(viewArticlePage, editArticlePage, articleWithoutTags);
   });
 
   await test.step(`Check the error message`, async () => {
@@ -267,17 +336,24 @@ test('Remove the description from an article', async ({
 });
 
 test('Remove the text from an article', async ({
-  page,
+  homePage,
+  createArticlePage,
+  viewArticlePage,
   editArticlePage,
   articleWithoutTags,
 }) => {
   await test.step(`Create the article`, async () => {
-    await createNewArticle(page, articleWithoutTags);
+    await createNewArticle(
+      homePage,
+      createArticlePage,
+      viewArticlePage,
+      articleWithoutTags,
+    );
   });
 
   articleWithoutTags.text = '';
   await test.step(`Update the article`, async () => {
-    await editArticle(page, articleWithoutTags);
+    await editArticle(viewArticlePage, editArticlePage, articleWithoutTags);
   });
 
   await test.step(`Check the error message`, async () => {
